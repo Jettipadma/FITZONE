@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="homepage2.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>FitZone</title>
+   <style>
+    .responsive-video {
+    width: 200%;
+    height: auto;
+    margin-left: -100%;
+    max-height: 500px; /* Adjust as needed */
+    display: block;
+    object-fit: cover; /* Ensures it scales properly */
+}
+.explore__card img {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+        object-fit: contain;
+      }
+
+   </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__logo">
+        <!-- Updated to use the uploaded logo -->
+        <a href="#"><img src="workout.png" alt="logo" /></a>
+      </div>
+      <ul class="nav__links">
+        <li class="link"><a href="#"><h2>Home</h2></a></li>
+        <li class="link"><a href="#Program"><h2>Program</h2></a></li>
+        <li class="link"><a href="#Service"><h2>Service</h2></a></li>
+        <li class="link"><a href="#Plan"><h2>Plan</h2></a></li>
+        <li class="link"><a href="#Community"><h2>Community</h2></a></li>
+      </ul>
+      
+    </nav>
+
+    <header class="section__container header__container ">
+      <div class="header__content">
+        <span class="bg__blur"></span>
+        <span class="bg__blur header__blur"></span>
+        
+      </div>
+      <video class="responsive-video" autoplay muted playsinline>
+        <source src="video1.mp4" type="video/mp4">
+    </video>
+    
+        <script>
+            let index = 0;
+            const slides = document.querySelectorAll(".slides img");
+            
+            function showNextSlide() {
+                slides[index].classList.remove("active");
+                index = (index + 1) % slides.length;
+                slides[index].classList.add("active");
+            }
+            
+            setInterval(showNextSlide, 3000); // Change image every 3 seconds
+        </script>      </div>
+    </header>
+
+    <section class="section__container explore__container">
+      <div class="explore__header">
+        <h2 class="section__header" id="Program">EXPLORE OUR PROGRAM</h2>
+        <div class="explore__nav">
+          <span><i class="ri-arrow-left-line"></i></span>
+          <span><i class="ri-arrow-right-line"></i></span>
+        </div>
+      </div>
+      <div class="explore__grid">
+        <a href="Strength.html" class="explore__card">
+            <img src="strength.png" alt="Strength Logo" />
+            <h4>Strength</h4>
+            <p>Embrace the essence of strength as we delve into its various dimensions.</p>
+        </a>
+    
+        <a href="physicalFitness.html" class="explore__card">
+            <img src="physicalfitness.png" alt="Physical Fitness Logo" />
+            <h4>Physical Fitness</h4>
+            <p>Improve health, strength, flexibility, and overall well-being.</p>
+        </a>
+    
+        <a href="Fatloss.html" class="explore__card">
+            <img src="Fatloss.png" alt="Fat Loss Logo" />
+            <h4>Fat Loss</h4>
+            <p>Follow expert tips, workouts, and nutrition advice to transform.</p>
+        </a>
+    
+        <a href="WeightGain.html" class="explore__card">
+            <img src="weightgain.png" alt="Weight Gain Logo" />
+            <h4>Weight Gain</h4>
+            <p>Gain weight in a sustainable manner with an effective approach.</p>
+        </a>
+    
+        <a href="FitnessCalculator.html" class="explore__card">
+            <img src="fitnesscalculator.png" alt="Fitness Calculator Logo" />
+            <h4>Fitness Calculator</h4>
+            <p>Calculate your fitness levels with our easy-to-use tools.</p>
+        </a>
+    
+        <a href="DeitPlanner.html" class="explore__card">
+            <img src="Dietplanner.png" alt="Diet Planner Logo" />
+            <h4>Diet Planner</h4>
+            <p>Proper nutrition is key to maximizing your workout results.</p>
+        </a>
+    
+        <a href="Yoga.html" class="explore__card">
+            <img src="Yoga.png" alt="Yoga Logo" />
+            <h4>Yoga</h4>
+            <p>Improve mindfulness, flexibility, and overall well-being.</p>
+        </a>
+    </div>
+    
+    </section>
+
+    <section class="section__container class__container">
+      <div class="class__image">
+        <span class="bg__blur"></span>
+        <img src="image2.jpg" alt="class" width="10px" height="450px"  class="class__img-1" />
+      </div>
+      <div class="class__content">
+        <h2 class="section__header" id="Service">THE CLASS YOU WILL GET HERE</h2>
+        <p>
+          Led by our team of expert and motivational instructors, "The Class You
+          Will Get Here" is a high-energy, results-driven session that combines
+          a perfect blend of cardio, strength training, and functional
+          exercises. Each class is carefully curated to keep you engaged and
+          challenged, ensuring you never hit a plateau in your fitness
+          endeavors.
+        </p>
+        <a href="classBook.html">
+        <button class="btn">Book A Class</button>
+        </a>
+      </div>
+    </section>
+
+    <section class="section__container price__container">
+      <h2 class="section__header" id="Plan">OUR PRICING PLAN</h2>
+      <p class="section__subheader">
+        Our pricing plan comes with various membership tiers, each tailored to
+        cater to different preferences and fitness aspirations.
+      </p>
+      <div class="price__grid">
+        <div class="price__card">
+          <div class="price__card__content">
+            <h4>Basic Plan</h4>
+            <h3>$16</h3>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              Smart workout plan
+            </p>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              At home workouts
+            </p>
+          </div>
+          <button class="btn price__btn">Join Now</button>
+        </div>
+        <div class="price__card">
+          <div class="price__card__content">
+            <h4>Weekly Plan</h4>
+            <h3>$25</h3>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              PRO Gyms
+            </p>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              Smart workout plan
+            </p>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              At home workouts
+            </p>
+          </div>
+          <button class="btn price__btn">Join Now</button>
+        </div>
+        <div class="price__card">
+          <div class="price__card__content">
+            <h4>Monthly Plan</h4>
+            <h3>$45</h3>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              ELITE Gyms & Classes
+            </p>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              PRO Gyms
+            </p>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              Smart workout plan
+            </p>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              At home workouts
+            </p>
+            <p>
+              <i class="ri-checkbox-circle-line"></i>
+              Personal Training
+            </p>
+          </div>
+          <button class="btn price__btn">Join Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="review">
+      <div class="section__container review__container">
+        <span><i class="ri-double-quotes-r"></i></span>
+        <div class="review__content">
+          <h4>MEMBER REVIEW</h4>
+          <p>
+            What truly sets this gym apart is their expert team of trainers. The
+            trainers are knowledgeable, approachable, and genuinely invested in
+            helping members achieve their fitness goals. They take the time to
+            understand individual needs and create personalized workout plans,
+            ensuring maximum results and safety.
+          </p>
+          <div class="review__rating">
+            <span><i class="ri-star-fill"></i></span>
+            <span><i class="ri-star-fill"></i></span>
+            <span><i class="ri-star-fill"></i></span>
+            <span><i class="ri-star-fill"></i></span>
+            <span><i class="ri-star-half-fill"></i></span>
+          </div>
+          <div class="review__footer">
+            <div class="review__member">
+              <img src="user.png" alt="member" />
+              <div class="review__member__details">
+                <h4>SIRI</h4>
+                <p>Software Developer</p>
+              </div>
+            </div>
+            <div class="review__nav">
+              <span><i class="ri-arrow-left-line"></i></span>
+              <span><i class="ri-arrow-right-line"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="section__container footer__container">
+      <span class="bg__blur"></span>
+      <span class="bg__blur footer__blur"></span>
+      <div class="footer__col">
+        <div class="footer__logo"></div>
+        <p id="Community">
+          Take the first step towards a healthier, stronger you with our
+          unbeatable pricing plans. Let's sweat, achieve, and conquer together!
+        </p>
+        <div class="footer__socials">
+          <a href="#"><i class="ri-facebook-fill"></i></a>
+          <a href="#"><i class="ri-instagram-line"></i></a>
+          <a href="#"><i class="ri-twitter-fill"></i></a>
+        </div>
+      </div>
+      
+      </div>
+    </footer>
+    <div class="footer__bar">
+      Copyright ©️ 2023 Web Design Mastery. All rights reserved.
+    </div>
+  </body>
+</html>

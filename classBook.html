@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Class - FitZone</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+      background-color: var(--primary-color);
+      background-image: url('/Users/gayathrikommineni/Desktop/e2e/bg.png'); /* Replace 'your-image.jpg' with the path to your image */
+      background-size: cover; /* Ensures the image covers the entire background */
+      background-repeat: no-repeat; /* Prevents the image from repeating */
+      background-position: center; /* Centers the image */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 120vh;
+      color: var(--text-light);
+        }
+        .container {
+    background: #1f2125;
+    padding: 1.5rem; /* Reduced padding */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+    max-height: 700px; /* Set a max height */
+    text-align: center;
+    overflow-y: auto; /* Allows scrolling if content overflows */
+}
+
+        h1 {
+            text-align: center;
+            color: #f9ac54;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 1rem;
+            text-align: left;
+            color: #f9ac54;
+        }
+        input, select, textarea, button {
+            margin-top: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            background-color: #25272d;
+            color: #d1d5db;
+        }
+        button {
+            background-color: #f9ac54;
+            color: #111317;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+        }
+        button:hover {
+            background-color: #e89b44;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Book a Class</h1>
+        <form action="/submit_booking" method="POST">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="classType">Select Class Type</label>
+            <select id="classType" name="classType" required>
+                <option value="">-- Select a Class --</option>
+                <option value="yoga">Yoga</option>
+                <option value="cardio">Cardio</option>
+                <option value="strength">Strength Training</option>
+                <option value="weight_loss">Weight Loss</option>
+                <option value="weight_gain">Weight Gain</option>
+            </select>
+
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="payment">Payment method</label>
+            <select id="paymentType"> name="PaymentType <required>
+                <option value="">--Select PaymentType--</option>
+                <option value="phonepay">Phonepay</option>
+                <option value="gpay">Gpay</option>
+                <option value="paytm">paytm</option>
+                <option value="upi">UPI</option>
+            </select>
+            <label for="notes">Additional Notes (Optional)</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Any specific requirements?"></textarea>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+</body>
+</html>

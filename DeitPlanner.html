@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Planner - FitZone</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #111317;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background-color: #1f2125;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #f9ac54;
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-top: 1rem;
+            text-align: left;
+        }
+        input, select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #f9ac54;
+            border-radius: 8px;
+            background-color: #25272d;
+            color: #ffffff;
+        }
+        .btn {
+            margin-top: 1.5rem;
+            padding: 0.7rem 1.5rem;
+            background-color: #f9ac54;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            color: #111317;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #e6953f;
+        }
+        .result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: #2b2e35;
+            border-radius: 10px;
+            color: #d1d5db;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .result:hover {
+            box-shadow: 0 4px 15px rgba(255, 165, 0, 0.3);
+        }
+        .result strong {
+            color: #f9ac54;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Diet Planner</h1>
+        <label for="goal">Fitness Goal:</label>
+        <select id="goal">
+            <option value="gain">Weight Gain</option>
+            <option value="loss">Weight Loss</option>
+            <option value="maintain">Maintain Weight</option>
+        </select>
+
+        <label for="diet">Diet Preference:</label>
+        <select id="diet">
+            <option value="vegan">Vegan</option>
+            <option value="non-vegan">Non-Vegan</option>
+        </select>
+
+        <label for="meals">Number of Meals per Day:</label>
+        <input type="number" id="meals" placeholder="Enter number of meals" required>
+
+        <button class="btn" onclick="generatePlan()">Generate Plan</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function generatePlan() {
+            const goal = document.getElementById("goal").value;
+            const diet = document.getElementById("diet").value;
+            const meals = parseInt(document.getElementById("meals").value);
+            let plan = "";
+    
+            if (isNaN(meals) || meals <= 0) {
+                document.getElementById("result").innerHTML = "Please enter a valid number of meals.";
+                return;
+            }
+    
+            const mealOptions = {
+                gain: {
+                    vegan: {
+                        breakfast: ["Idli with chutney", "Dosa with sambar", "Pesarattu with coconut chutney"],
+                        lunch: ["Vegetable biryani", "Sambar with brown rice", "Kootu with chapati"],
+                        dinner: ["Ragi dosa with veg stew", "Tomato rasam with rice", "Avial with jeera rice"],
+                        snacks: ["Banana smoothie", "Dry fruit laddoo", "Peanut sundal", "Millet cookies", "Oats porridge", "Avocado toast", "Chia pudding", "Energy bars"]
+                    },
+                    "non-vegan": {
+                        breakfast: ["Egg dosa", "Chicken uttapam", "Pongal with boiled eggs"],
+                        lunch: ["Fish curry with rice", "Chicken biryani with curd", "Mutton stew with appam"],
+                        dinner: ["Grilled chicken with dosa", "Prawns with coconut rice", "Egg curry with chapati"],
+                        snacks: ["Boiled eggs", "Paneer tikka", "Chicken kebabs", "Greek yogurt", "Tandoori fish", "Milkshake", "Protein bar", "Cheese omelet"]
+                    }
+                },
+                loss: {
+                    vegan: {
+                        breakfast: ["Ragi porridge", "Vegetable idli", "Millet dosa with chutney"],
+                        lunch: ["Kootu with brown rice", "Vegetable curry with chapati", "Sprouts salad"],
+                        dinner: ["Bottle gourd soup", "Dal with quinoa", "Steamed vegetables with rasam"],
+                        snacks: ["Cucumber slices with peanut chutney", "Foxnuts", "Fresh fruit salad", "Nuts", "Smoothies", "Seed mix","Roasted chickpeas","sprout salad"]
+                    },
+                    "non-vegan": {
+                        breakfast: ["Boiled eggs with millet dosa", "Chicken soup", "Paneer stuffed paratha"],
+                        lunch: ["Grilled fish with spinach", "Chicken curry with brown rice", "Egg bhurji with chapati"],
+                        dinner: ["Tandoori chicken with vegetables", "Fish curry with roti", "Boiled egg salad"],
+                        snacks: ["Yogurt with seeds", "Boiled eggs", "Grilled chicken", "Protein shake", "Nuts", "Fruit salad","Egg muffins","Tandoori fish bites"]
+                    }
+                },
+                maintain: {
+                    vegan: {
+                        breakfast: ["Masala dosa with chutney", "Idli with sambar", "Ragi roti with vegetable curry"],
+                        lunch: ["Vegetable sambar with brown rice", "Avial with chapati", "Masoor dal with jeera rice"],
+                        dinner: ["Ragi dosa with coconut chutney", "Stuffed capsicum with quinoa", "Veg stew with appam"],
+                        snacks: ["Sprouts chaat", "Peanut chikki", "Roasted chickpeas", "Dry fruits", "Millets", "Veggies", "Avocado", "Apple", "Cheese"]
+                    },
+                    "non-vegan": {
+                        breakfast: ["Egg dosa", "Omelet with chapati", "Chicken soup with whole wheat toast"],
+                        lunch: ["Fish curry with rice", "Grilled chicken salad", "Egg biryani with curd"],
+                        dinner: ["Mutton curry with appam", "Tandoori fish with vegetables", "Egg masala with jeera rice"],
+                        snacks: ["Nuts with yogurt", "Grilled chicken", "Boiled eggs", "Smoothie", "Oats", "Chicken tikka", "Grilled fish", "Sprout salad", "Chia seed mix"]
+                    }
+                }
+            };
+    
+            let selectedMeals = mealOptions[goal][diet];
+            let mealPlan = `<strong>${goal.charAt(0).toUpperCase() + goal.slice(1)} (${diet.charAt(0).toUpperCase() + diet.slice(1)}) Meal Plan:</strong><br>`;
+    
+            if (meals === 1) {
+                mealPlan += `<strong> Breakfast:</strong> ${selectedMeals.breakfast.join(" or ")}<br>`;
+                mealPlan += `<strong>(OR) <br> Lunch:</strong> ${selectedMeals.lunch.join(" or ")}<br>`;
+                mealPlan += `<strong>(OR) <br> Dinner:</strong> ${selectedMeals.dinner.join(" or ")}<br>`;
+            } else if (meals === 2) {
+                mealPlan += `- <strong>Breakfast:</strong> ${selectedMeals.breakfast.join(" or ")}<br>`;
+                mealPlan += `- <strong>Dinner:</strong> ${selectedMeals.dinner.join(" or ")}<br>`;
+            } else if (meals === 3) {
+                mealPlan += `- <strong>Breakfast:</strong> ${selectedMeals.breakfast.join(" or ")}<br>`;
+                mealPlan += `- <strong>Lunch:</strong> ${selectedMeals.lunch.join(" or ")}<br>`;
+                mealPlan += `- <strong>Dinner:</strong> ${selectedMeals.dinner.join(" or ")}<br>`;
+            } else if (meals === 4) {
+                mealPlan += `- <strong>Breakfast:</strong> ${selectedMeals.breakfast.join(" or ")}<br>`;
+                mealPlan += `- <strong>Lunch:</strong> ${selectedMeals.lunch.join(" or ")}<br>`;
+                mealPlan += `- <strong>Dinner:</strong> ${selectedMeals.dinner.join(" or ")}<br>`;
+                mealPlan += `- <strong>Snack:</strong> ${selectedMeals.snacks.slice(0, 3).join(" or ")}<br>`;
+            } else if (meals === 5) {
+                mealPlan += `- <strong>Breakfast:</strong> ${selectedMeals.breakfast.join(" or ")}<br>`;
+                mealPlan += `- <strong>Lunch:</strong> ${selectedMeals.lunch.join(" or ")}<br>`;
+                mealPlan += `- <strong>Dinner:</strong> ${selectedMeals.dinner.join(" or ")}<br>`;
+                mealPlan += `- <strong>Snack 1:</strong> ${selectedMeals.snacks.slice(0, 3).join(" or ")}<br>`;
+                mealPlan += `- <strong>Snack 2:</strong> ${selectedMeals.snacks.slice(3, 6).join(" or ")}<br>`;
+            } else if (meals === 6) {
+                mealPlan += `- <strong>Breakfast:</strong> ${selectedMeals.breakfast.join(" or ")}<br>`;
+                mealPlan += `- <strong>Lunch:</strong> ${selectedMeals.lunch.join(" or ")}<br>`;
+                mealPlan += `- <strong>Dinner:</strong> ${selectedMeals.dinner.join(" or ")}<br>`;
+                mealPlan += `- <strong>Snack 1:</strong> ${selectedMeals.snacks.slice(0, 3).join(" or ")}<br>`;
+                mealPlan += `- <strong>Snack 2:</strong> ${selectedMeals.snacks.slice(3, 6).join(" or ")}<br>`;
+                mealPlan += `- <strong>Snack 3:</strong> ${selectedMeals.snacks.slice(6).join(" or ")}<br>`;
+            }
+    
+            document.getElementById("result").innerHTML = mealPlan;
+        }
+    </script>
+</body>
+</html>
